@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>故雅集 - 中国传统文化博客</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Noto Serif SC', 'serif'],
+            sans: ['Noto Sans SC', 'sans-serif'],
+          },
+          colors: {
+            ink: '#17211f',
+            mutedInk: '#52615d',
+            paper: '#f6f1e6',
+            rice: '#fbf8ef',
+            cinnabar: '#b9382f',
+            lacquer: '#7f1d1d',
+            celadon: '#7f9f8a',
+            jade: '#0f766e',
+            indigoInk: '#1f2a44',
+            brass: '#b88746',
+          },
+          boxShadow: {
+            paper: '0 18px 50px rgba(23, 33, 31, 0.12)',
+            ink: '0 18px 60px rgba(0, 0, 0, 0.28)',
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f6f1e6;
+      --panel: rgba(251, 248, 239, 0.92);
+      --text: #17211f;
+      --muted: #52615d;
+      --line: rgba(23, 33, 31, 0.16);
+      --nav: rgba(251, 248, 239, 0.86);
+      --wash: rgba(127, 159, 138, 0.18);
+    }
+
+    html.dark {
+      color-scheme: dark;
+      --page: #101816;
+      --panel: rgba(24, 35, 32, 0.9);
+      --text: #f6f1e6;
+      --muted: #b9c2bc;
+      --line: rgba(246, 241, 230, 0.16);
+      --nav: rgba(16, 24, 22, 0.84);
+      --wash: rgba(127, 159, 138, 0.12);
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 12% 10%, rgba(185, 56, 47, 0.10), transparent 30%),
+        radial-gradient(circle at 88% 8%, rgba(15, 118, 110, 0.12), transparent 28%),
+        linear-gradient(180deg, var(--page), var(--page));
+      color: var(--text);
+    }
+
+    .rice-texture {
+      background-image:
+        linear-gradient(90deg, rgba(23, 33, 31, 0.035) 1px, transparent 1px),
+        linear-gradient(rgba(23, 33, 31, 0.025) 1px, transparent 1px);
+      background-size: 42px 42px;
+    }
+
+    .glass-panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(16px);
+    }
+
+    .hero-image {
+      background-image:
+        linear-gradient(90deg, rgba(16, 24, 22, 0.86) 0%, rgba(16, 24, 22, 0.64) 42%, rgba(16, 24, 22, 0.18) 100%),
+        url('https://source.unsplash.com/Upq0-fFCFww/1800x1100');
+      background-position: center;
+      background-size: cover;
+    }
+
+    .article-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      transition: border-color 200ms ease, box-shadow 200ms ease, background-color 200ms ease;
+    }
+
+    .article-card:hover {
+      border-color: rgba(185, 56, 47, 0.45);
+      box-shadow: 0 16px 40px rgba(23, 33, 31, 0.14);
+    }
+
+    .focus-ring:focus-visible {
+      outline: 3px solid rgba(185, 56, 47, 0.42);
+      outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="font-sans rice-texture min-h-screen">
+  <header class="fixed top-4 left-4 right-4 z-50">
+    <nav class="glass-panel mx-auto flex max-w-7xl items-center justify-between rounded-md px-4 py-3 shadow-paper" aria-label="主导航">
+      <a href="#" class="focus-ring flex items-center gap-3 rounded-sm">
+        <span class="grid h-10 w-10 place-items-center rounded-sm bg-cinnabar text-lg font-serif font-black text-white">雅</span>
+        <span>
+          <span class="block font-serif text-lg font-black tracking-normal">故雅集</span>
+          <span class="block text-xs text-mutedInk dark:text-[#b9c2bc]">传统文化笔记</span>
+        </span>
+      </a>
+
+      <div class="hidden items-center gap-1 md:flex">
+        <a class="focus-ring rounded-sm px-3 py-2 text-sm font-medium hover:bg-celadon/20" href="#articles">文章</a>
+        <a class="focus-ring rounded-sm px-3 py-2 text-sm font-medium hover:bg-celadon/20" href="#columns">专栏</a>
+        <a class="focus-ring rounded-sm px-3 py-2 text-sm font-medium hover:bg-celadon/20" href="#reading">书单</a>
+        <a class="focus-ring rounded-sm px-3 py-2 text-sm font-medium hover:bg-celadon/20" href="#newsletter">订阅</a>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="themeToggle" class="focus-ring inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-sm border border-black/10 bg-white/70 text-ink transition-colors duration-200 hover:bg-celadon/20 dark:border-white/15 dark:bg-white/10 dark:text-paper" type="button" aria-label="切换明暗模式">
+          <svg id="moonIcon" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg id="sunIcon" xmlns="http://www.w3.org/2000/svg" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </button>
+        <a href="#newsletter" class="focus-ring hidden cursor-pointer rounded-sm bg-cinnabar px-4 py-2 text-sm font-bold text-white transition-colors duration-200 hover:bg-lacquer sm:inline-flex">加入书札</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero-image flex min-h-[92vh] items-end pt-28 text-white">
+      <div class="mx-auto grid w-full max-w-7xl gap-8 px-4 pb-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-end">
+        <div class="max-w-2xl">
+          <p class="mb-4 inline-flex rounded-sm border border-white/25 bg-white/12 px-3 py-1 text-sm font-medium backdrop-blur-md">节气、器物、古籍与日常审美</p>
+          <h1 class="font-serif text-5xl font-black leading-tight tracking-normal sm:text-6xl lg:text-7xl">在今日生活里，重新读懂中国传统文化。</h1>
+          <p class="mt-5 max-w-xl text-base leading-8 text-white/82 sm:text-lg">以文章、影像和书札记录礼乐、茶事、书画、建筑与民俗，让古典知识成为现代生活中可亲近的秩序与美感。</p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="#articles" class="focus-ring inline-flex cursor-pointer items-center gap-2 rounded-sm bg-cinnabar px-5 py-3 text-sm font-bold text-white transition-colors duration-200 hover:bg-lacquer">
+              开始阅读
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a href="#columns" class="focus-ring inline-flex cursor-pointer items-center gap-2 rounded-sm border border-white/30 bg-white/10 px-5 py-3 text-sm font-bold text-white backdrop-blur-md transition-colors duration-200 hover:bg-white/18">
+              浏览专栏
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h12"/><path d="M6 17h12a2 2 0 0 1 0 4H6a2 2 0 0 1 0-4Z"/><path d="M8 7h6"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <article class="glass-panel rounded-md p-5 text-ink shadow-ink dark:text-paper">
+          <div class="mb-4 flex items-center justify-between gap-4">
+            <span class="rounded-sm bg-celadon/25 px-3 py-1 text-xs font-bold text-jade dark:text-[#c6e0cf]">本周主文</span>
+            <span class="text-xs text-mutedInk dark:text-[#b9c2bc]">12 分钟阅读</span>
+          </div>
+          <h2 class="font-serif text-2xl font-black leading-snug">从二十四节气到餐桌：时间如何塑造中国人的生活美学</h2>
+          <p class="mt-3 leading-7 text-mutedInk dark:text-[#b9c2bc]">节气不是旧历上的注脚，而是一套理解气候、饮食、礼俗与身体感受的生活系统。</p>
+          <a href="#articles" class="focus-ring mt-5 inline-flex cursor-pointer items-center gap-2 rounded-sm text-sm font-bold text-cinnabar transition-colors duration-200 hover:text-lacquer dark:text-[#ffb1a7]">
+            阅读专题
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <section class="border-y border-black/10 bg-[var(--wash)] py-5 dark:border-white/10">
+      <div class="mx-auto grid max-w-7xl grid-cols-2 gap-4 px-4 md:grid-cols-4">
+        <div>
+          <p class="font-serif text-3xl font-black text-cinnabar">128</p>
+          <p class="text-sm text-mutedInk dark:text-[#b9c2bc]">篇深度文章</p>
+        </div>
+        <div>
+          <p class="font-serif text-3xl font-black text-jade">18</p>
+          <p class="text-sm text-mutedInk dark:text-[#b9c2bc]">个文化专题</p>
+        </div>
+        <div>
+          <p class="font-serif text-3xl font-black text-brass">36</p>
+          <p class="text-sm text-mutedInk dark:text-[#b9c2bc]">册古籍导读</p>
+        </div>
+        <div>
+          <p class="font-serif text-3xl font-black text-indigoInk dark:text-[#b8c7ee]">24</p>
+          <p class="text-sm text-mutedInk dark:text-[#b9c2bc]">期月度书札</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="articles" class="py-16 sm:py-20">
+      <div class="mx-auto max-w-7xl px-4">
+        <div class="mb-8 grid gap-6 lg:grid-cols-[1fr_420px] lg:items-end">
+          <div>
+            <p class="mb-2 text-sm font-bold text-cinnabar">最新文章</p>
+            <h2 class="font-serif text-3xl font-black tracking-normal sm:text-4xl">从器物到风俗，按兴趣进入传统文化现场</h2>
+          </div>
+          <form class="glass-panel flex items-center gap-3 rounded-md px-4 py-3" role="search">
+            <label class="sr-only" for="searchInput">搜索文章</label>
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 flex-none text-mutedInk dark:text-[#b9c2bc]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="searchInput" class="w-full bg-transparent text-sm outline-none placeholder:text-slate-500 dark:placeholder:text-[#9ba7a0]" type="search" placeholder="搜索：茶、节气、书法、园林..." />
+          </form>
+        </div>
+
+        <div class="mb-8 flex gap-2 overflow-x-auto pb-2" aria-label="文章分类">
+          <button class="category-btn focus-ring cursor-pointer whitespace-nowrap rounded-sm bg-cinnabar px-4 py-2 text-sm font-bold text-white transition-colors duration-200" type="button" data-category="all">全部</button>
+          <button class="category-btn focus-ring cursor-pointer whitespace-nowrap rounded-sm border border-black/10 px-4 py-2 text-sm font-bold transition-colors duration-200 hover:bg-celadon/20 dark:border-white/15" type="button" data-category="ritual">礼俗</button>
+          <button class="category-btn focus-ring cursor-pointer whitespace-nowrap rounded-sm border border-black/10 px-4 py-2 text-sm font-bold transition-colors duration-200 hover:bg-celadon/20 dark:border-white/15" type="button" data-category="craft">器物</button>
+          <button class="category-btn focus-ring cursor-pointer whitespace-nowrap rounded-sm border border-black/10 px-4 py-2 text-sm font-bold transition-colors duration-200 hover:bg-celadon/20 dark:border-white/15" type="button" data-category="text">古籍</button>
+          <button class="category-btn focus-ring cursor-pointer whitespace-nowrap rounded-sm border border-black/10 px-4 py-2 text-sm font-bold transition-colors duration-200 hover:bg-celadon/20 dark:border-white/15" type="button" data-category="space">建筑</button>
+          <button class="category-btn focus-ring cursor-pointer whitespace-nowrap rounded-sm border border-black/10 px-4 py-2 text-sm font-bold transition-colors duration-200 hover:bg-celadon/20 dark:border-white/15" type="button" data-category="art">书画</button>
+        </div>
+
+        <div class="grid gap-8 lg:grid-cols-[1fr_320px]">
+          <div id="articleGrid" class="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+            <article class="article-card cursor-pointer overflow-hidden rounded-md" data-category="craft" data-title="宋瓷 茶盏 釉色 器物">
+              <img class="h-48 w-full object-cover" src="https://source.unsplash.com/N7XodRrbzS0/900x620" alt="青瓷茶盏与茶席细节" />
+              <div class="p-5">
+                <div class="mb-3 flex items-center justify-between gap-3">
+                  <span class="rounded-sm bg-celadon/25 px-2 py-1 text-xs font-bold text-jade dark:text-[#c6e0cf]">器物</span>
+                  <button class="save-btn focus-ring cursor-pointer rounded-sm p-2 text-mutedInk transition-colors duration-200 hover:bg-cinnabar/10 hover:text-cinnabar dark:text-[#b9c2bc]" type="button" aria-label="收藏文章">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+                  </button>
+                </div>
+                <h3 class="font-serif text-xl font-black leading-snug">一只茶盏里的宋代审美：克制、温润与留白</h3>
+                <p class="mt-3 text-sm leading-7 text-mutedInk dark:text-[#b9c2bc]">从釉色、口沿到手感，理解宋人如何把日用器物做成精神秩序。</p>
+              </div>
+            </article>
+
+            <article class="article-card cursor-pointer overflow-hidden rounded-md" data-category="ritual" data-title="上巳 清明 曲水 流觞 礼俗">
+              <img class="h-48 w-full object-cover" src="https://source.unsplash.com/4HG3Ca3EzWw/900x620" alt="春日传统庭院与花枝" />
+              <div class="p-5">
+                <div class="mb-3 flex items-center justify-between gap-3">
+                  <span class="rounded-sm bg-cinnabar/10 px-2 py-1 text-xs font-bold text-cinnabar dark:text-[#ffb1a7]">礼俗</span>
+                  <button class="save-btn focus-ring cursor-pointer rounded-sm p-2 text-mutedInk transition-colors duration-200 hover:bg-cinnabar/10 hover:text-cinnabar dark:text-[#b9c2bc]" type="button" aria-label="收藏文章">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+                  </button>
+                </div>
+                <h3 class="font-serif text-xl font-black leading-snug">上巳与清明之间：春日礼俗如何安放情感</h3>
+                <p class="mt-3 text-sm leading-7 text-mutedInk dark:text-[#b9c2bc]">踏青、修禊、祭扫并不割裂，它们共同回应人与自然、家族和记忆。</p>
+              </div>
+            </article>
+
+            <article class="article-card cursor-pointer overflow-hidden rounded-md" data-category="text" data-title="诗经 风雅颂 古籍 导读">
+              <img class="h-48 w-full object-cover" src="https://source.unsplash.com/XT5OInaElMw/900x620" alt="古籍纸页与毛笔" />
+              <div class="p-5">
+                <div class="mb-3 flex items-center justify-between gap-3">
+                  <span class="rounded-sm bg-brass/15 px-2 py-1 text-xs font-bold text-brass">古籍</span>
+                  <button class="save-btn focus-ring cursor-pointer rounded-sm p-2 text-mutedInk transition-colors duration-200 hover:bg-cinnabar/10 hover:text-cinnabar dark:text-[#b9c2bc]" type="button" aria-label="收藏文章">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+                  </button>
+                </div>
+                <h3 class="font-serif text-xl font-black leading-snug">读《诗经》不只读诗：风、雅、颂背后的社会图景</h3>
+                <p class="mt-3 text-sm leading-7 text-mutedInk dark:text-[#b9c2bc]">把文本放回礼乐制度与民间歌谣，许多陌生句子会重新变得清晰。</p>
+              </div>
+            </article>
+
+            <article class="article-card cursor-pointer overflow-hidden rounded-md" data-category="space" data-title="园林 借景 漏窗 建筑 空间">
+              <img class="h-48 w-full object-cover" src="https://source.unsplash.com/E6HjQaB7UEA/900x620" alt="中式园林窗景与庭院空间" />
+              <div class="p-5">
+                <div class="mb-3 flex items-center justify-between gap-3">
+                  <span class="rounded-sm bg-indigoInk/10 px-2 py-1 text-xs font-bold text-indigoInk dark:text-[#b8c7ee]">建筑</span>
+                  <button class="save-btn focus-ring cursor-pointer rounded-sm p-2 text-mutedInk transition-colors duration-200 hover:bg-cinnabar/10 hover:text-cinnabar dark:text-[#b9c2bc]" type="button" aria-label="收藏文章">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+                  </button>
+                </div>
+                <h3 class="font-serif text-xl font-black leading-snug">借景、框景、漏景：园林如何训练观看</h3>
+                <p class="mt-3 text-sm leading-7 text-mutedInk dark:text-[#b9c2bc]">园林不是把自然搬进宅院，而是用路径、门洞和窗格组织人的感知。</p>
+              </div>
+            </article>
+
+            <article class="article-card cursor-pointer overflow-hidden rounded-md" data-category="art" data-title="书法 行书 笔法 墨色 书画">
+              <img class="h-48 w-full object-cover" src="https://source.unsplash.com/RnCPiXixooY/900x620" alt="毛笔书写书法的近景" />
+              <div class="p-5">
+                <div class="mb-3 flex items-center justify-between gap-3">
+                  <span class="rounded-sm bg-ink/10 px-2 py-1 text-xs font-bold text-ink dark:bg-white/10 dark:text-paper">书画</span>
+                  <button class="save-btn focus-ring cursor-pointer rounded-sm p-2 text-mutedInk transition-colors duration-200 hover:bg-cinnabar/10 hover:text-cinnabar dark:text-[#b9c2bc]" type="button" aria-label="收藏文章">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+                  </button>
+                </div>
+                <h3 class="font-serif text-xl font-black leading-snug">行书为什么耐看：节奏、转折与一口气</h3>
+                <p class="mt-3 text-sm leading-7 text-mutedInk dark:text-[#b9c2bc]">欣赏书法不必先背术语，先看线条如何停、走、回望与呼吸。</p>
+              </div>
+            </article>
+
+            <article class="article-card cursor-pointer overflow-hidden rounded-md" data-category="ritual" data-title="中秋 月令 团圆 民俗 礼俗">
+              <img class="h-48 w-full object-cover" src="https://source.unsplash.com/PW6JryEqZ9A/900x620" alt="夜色中的传统灯笼" />
+              <div class="p-5">
+                <div class="mb-3 flex items-center justify-between gap-3">
+                  <span class="rounded-sm bg-cinnabar/10 px-2 py-1 text-xs font-bold text-cinnabar dark:text-[#ffb1a7]">礼俗</span>
+                  <button class="save-btn focus-ring cursor-pointer rounded-sm p-2 text-mutedInk transition-colors duration-200 hover:bg-cinnabar/10 hover:text-cinnabar dark:text-[#b9c2bc]" type="button" aria-label="收藏文章">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+                  </button>
+                </div>
+                <h3 class="font-serif text-xl font-black leading-snug">月令里的中秋：团圆为何总与清光有关</h3>
+                <p class="mt-3 text-sm leading-7 text-mutedInk dark:text-[#b9c2bc]">从拜月、赏桂到家宴，中秋把天象、物候和人情编织在一起。</p>
+              </div>
+            </article>
+          </div>
+
+          <aside class="space-y-5">
+            <section id="columns" class="glass-panel rounded-md p-5">
+              <h2 class="font-serif text-xl font-black">专栏入口</h2>
+              <div class="mt-4 space-y-3">
+                <a class="focus-ring flex cursor-pointer items-center justify-between rounded-sm border border-black/10 px-3 py-3 transition-colors duration-200 hover:bg-celadon/20 dark:border-white/15" href="#">
+                  <span>二十四节气</span>
+                  <span class="text-sm text-mutedInk dark:text-[#b9c2bc]">24 篇</span>
+                </a>
+                <a class="focus-ring flex cursor-pointer items-center justify-between rounded-sm border border-black/10 px-3 py-3 transition-colors duration-200 hover:bg-celadon/20 dark:border-white/15" href="#">
+                  <span>器物小史</span>
+                  <span class="text-sm text-mutedInk dark:text-[#b9c2bc]">31 篇</span>
+                </a>
+                <a class="focus-ring flex cursor-pointer items-center justify-between rounded-sm border border-black/10 px-3 py-3 transition-colors duration-200 hover:bg-celadon/20 dark:border-white/15" href="#">
+                  <span>古籍慢读</span>
+                  <span class="text-sm text-mutedInk dark:text-[#b9c2bc]">18 篇</span>
+                </a>
+              </div>
+            </section>
+
+            <section id="reading" class="glass-panel rounded-md p-5">
+              <h2 class="font-serif text-xl font-black">本月书单</h2>
+              <ol class="mt-4 space-y-4">
+                <li class="flex gap-3">
+                  <span class="grid h-7 w-7 flex-none place-items-center rounded-sm bg-cinnabar text-sm font-bold text-white">1</span>
+                  <div>
+                    <p class="font-bold">《中国古代物质文化》</p>
+                    <p class="text-sm text-mutedInk dark:text-[#b9c2bc]">从器物理解制度与生活</p>
+                  </div>
+                </li>
+                <li class="flex gap-3">
+                  <span class="grid h-7 w-7 flex-none place-items-center rounded-sm bg-jade text-sm font-bold text-white">2</span>
+                  <div>
+                    <p class="font-bold">《园冶》</p>
+                    <p class="text-sm text-mutedInk dark:text-[#b9c2bc]">古典园林的造景方法</p>
+                  </div>
+                </li>
+                <li class="flex gap-3">
+                  <span class="grid h-7 w-7 flex-none place-items-center rounded-sm bg-brass text-sm font-bold text-white">3</span>
+                  <div>
+                    <p class="font-bold">《茶经》</p>
+                    <p class="text-sm text-mutedInk dark:text-[#b9c2bc]">茶事传统的源头文本</p>
+                  </div>
+                </li>
+              </ol>
+            </section>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="newsletter" class="bg-ink py-16 text-paper dark:bg-[#0b1110]">
+      <div class="mx-auto grid max-w-7xl gap-8 px-4 lg:grid-cols-[1fr_460px] lg:items-center">
+        <div>
+          <p class="mb-2 text-sm font-bold text-[#d8b36f]">月度书札</p>
+          <h2 class="font-serif text-3xl font-black tracking-normal sm:text-4xl">每月一封，整理值得慢读的文化线索。</h2>
+          <p class="mt-4 max-w-2xl leading-8 text-paper/72">包含新文章、展览笔记、古籍摘读与节气生活提示。邮件内容克制，不做信息轰炸。</p>
+        </div>
+        <form class="grid gap-3 sm:grid-cols-[1fr_auto]">
+          <label class="sr-only" for="emailInput">邮箱地址</label>
+          <input id="emailInput" class="focus-ring min-h-12 rounded-sm border border-white/15 bg-white/10 px-4 text-sm text-white outline-none placeholder:text-white/55" type="email" placeholder="name@example.com" />
+          <button class="focus-ring inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-sm bg-cinnabar px-5 text-sm font-bold text-white transition-colors duration-200 hover:bg-[#9f2d26]" type="button">
+            订阅
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const html = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const moonIcon = document.getElementById('moonIcon');
+    const sunIcon = document.getElementById('sunIcon');
+    const savedTheme = localStorage.getItem('culture-blog-theme');
+
+    if (savedTheme === 'dark') {
+      html.classList.add('dark');
+      moonIcon.classList.add('hidden');
+      sunIcon.classList.remove('hidden');
+    }
+
+    themeToggle.addEventListener('click', () => {
+      const isDark = html.classList.toggle('dark');
+      localStorage.setItem('culture-blog-theme', isDark ? 'dark' : 'light');
+      moonIcon.classList.toggle('hidden', isDark);
+      sunIcon.classList.toggle('hidden', !isDark);
+    });
+
+    const categoryButtons = document.querySelectorAll('.category-btn');
+    const articleCards = document.querySelectorAll('#articleGrid article');
+    const searchInput = document.getElementById('searchInput');
+    let activeCategory = 'all';
+
+    function updateArticles() {
+      const query = searchInput.value.trim().toLowerCase();
+      articleCards.forEach((card) => {
+        const matchesCategory = activeCategory === 'all' || card.dataset.category === activeCategory;
+        const matchesSearch = card.dataset.title.toLowerCase().includes(query);
+        card.classList.toggle('hidden', !(matchesCategory && matchesSearch));
+      });
+    }
+
+    categoryButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        activeCategory = button.dataset.category;
+        categoryButtons.forEach((item) => {
+          item.classList.remove('bg-cinnabar', 'text-white');
+          item.classList.add('border', 'border-black/10', 'dark:border-white/15');
+        });
+        button.classList.add('bg-cinnabar', 'text-white');
+        button.classList.remove('border', 'border-black/10', 'dark:border-white/15');
+        updateArticles();
+      });
+    });
+
+    searchInput.addEventListener('input', updateArticles);
+
+    document.querySelectorAll('.save-btn').forEach((button) => {
+      button.addEventListener('click', (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        button.classList.toggle('text-cinnabar');
+        button.classList.toggle('bg-cinnabar/10');
+        button.setAttribute('aria-label', button.classList.contains('text-cinnabar') ? '取消收藏文章' : '收藏文章');
+      });
+    });
+  </script>
+</body>
+</html>
